@@ -1,0 +1,41 @@
+@startuml
+title Adapter - Combatant Interface
+
+interface Combatant {
+  + getName() : String
+  + getHp() : int
+  + getAttackDamage() : int
+  + takeDamage(amount:int) : void
+  + isAlive() : boolean
+}
+
+class HeroCombatantAdapter {
+  - hero : GameCharacter
+  + HeroCombatantAdapter(hero: GameCharacter)
+  + getName() : String
+  + getHp() : int
+  + getAttackDamage() : int
+  + takeDamage(amount:int) : void
+  + isAlive() : boolean
+}
+
+class EnemyCombatantAdapter {
+  - enemy : Enemy
+  + EnemyCombatantAdapter(enemy: Enemy)
+  + getName() : String
+  + getHp() : int
+  + getAttackDamage() : int
+  + takeDamage(amount:int) : void
+  + isAlive() : boolean
+}
+
+class GameCharacter
+class Enemy
+
+Combatant <|.. HeroCombatantAdapter
+Combatant <|.. EnemyCombatantAdapter
+
+HeroCombatantAdapter o-- GameCharacter
+EnemyCombatantAdapter o-- Enemy
+
+@enduml

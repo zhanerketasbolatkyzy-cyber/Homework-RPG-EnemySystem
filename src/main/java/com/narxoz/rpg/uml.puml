@@ -1,0 +1,17 @@
+@startuml
+title Singleton - BattleEngine
+
+class BattleEngine {
+  - static INSTANCE : BattleEngine
+  - BattleEngine()
+  + static getInstance() : BattleEngine
+  + fight(a: Combatant, b: Combatant) : Combatant
+}
+
+note right of BattleEngine
+Singleton:
+- private constructor
+- one global instance
+end note
+
+@enduml

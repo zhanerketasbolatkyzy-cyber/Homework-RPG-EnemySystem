@@ -1,0 +1,74 @@
+@startuml
+title Prototype + Abstract Factory (Themed Components + Cloning)
+
+interface Ability
+interface AIBehavior
+class LootTable
+class LootItem
+enum Element
+
+interface Enemy {
+  +clone(): Enemy  <<Prototype>>
+}
+
+class MobEnemy
+class BossEnemy
+Enemy <|.. MobEnemy
+Enemy <|.. BossEnemy
+
+interface EnemyComponentFactory {
+  +createAbilities(): List<Ability>
+  +createLootTable(): LootTable
+  +createAIBehavior(): AIBehavior
+  +createElement(): Element
+}
+
+class FireEnemyFactory
+class IceEnemyFactory
+class ShadowEnemyFactory
+class GoblinEnemyFactory
+
+EnemyComponentFactory <|.. FireEnemyFactory
+EnemyComponentFactory <|.. IceEnemyFactory
+EnemyComponentFactory <|.. ShadowEnemyFactory
+EnemyComponentFactory <|.. GoblinEnemyFactory
+
+class PrototypeRegistry {
+  -templates: Map<String, Enemy>
+  +register(key: String, e: Enemy)
+  +create(key: String): Enemy
+}
+
+PrototypeRegistry ..> Enemy : clones via clone()
+
+FireEnemyFactory ..> Ability : creates
+FireEnemyFactory ..> LootTable : creates
+FireEnemyFactory ..> AIBehavior : creates
+FireEnemyFactory ..> Element : creates
+
+IceEnemyFactory ..> Ability : creates
+IceEnemyFactory ..> LootTable : creates
+IceEnemyFactory ..> AIBehavior : creates
+IceEnemyFactory ..> Element : creates
+
+ShadowEnemyFactory ..> Ability : creates
+ShadowEnemyFactory ..> LootTable : creates
+ShadowEnemyFactory ..> AIBehavior : creates
+ShadowEnemyFactory ..> Element : creates
+
+GoblinEnemyFactory ..> Ability : creates
+GoblinEnemyFactory ..> LootTable : creates
+GoblinEnemyFactory ..> AIBehavior : creates
+GoblinEnemyFactory ..> Element : creates
+
+note bottom of EnemyComponentFactory
+Abstract Factory ensures matching themed parts:
+abilities + loot + AI + element
+end note
+
+note right of PrototypeRegistry
+Prototype creates variants efficiently:
+register template -> clone -> modify
+end note
+
+@enduml

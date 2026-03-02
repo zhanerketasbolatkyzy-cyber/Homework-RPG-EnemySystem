@@ -1,0 +1,72 @@
+@startuml
+title Builder + Factory Method (Enemy Creation)
+
+interface Enemy {
+  +getName(): String
+  +getHealth(): int
+  +getDamage(): int
+  +getDefense(): int
+  +getSpeed(): int
+  +getElement(): Element
+  +getAbilities(): List<Ability>
+  +getLootTable(): LootTable
+  +getAiBehavior(): AIBehavior
+  +clone(): Enemy
+}
+
+abstract class EnemyBuilder {
+  -name: String
+  -health: int
+  -damage: int
+  -defense: int
+  -speed: int
+  -element: Element
+  -abilities: List<Ability>
+  -lootTable: LootTable
+  -aiBehavior: AIBehavior
+
+  +setName(name: String): EnemyBuilder
+  +setStats(h: int, d: int, def: int, s: int): EnemyBuilder
+  +setElement(e: Element): EnemyBuilder
+  +setAbilities(a: List<Ability>): EnemyBuilder
+  +setLootTable(l: LootTable): EnemyBuilder
+  +setAI(ai: AIBehavior): EnemyBuilder
+
+  +build(): Enemy
+  #createEnemy(): Enemy  <<Factory Method>>
+}
+
+class MobEnemyBuilder {
+  #createEnemy(): Enemy
+}
+
+class BossEnemyBuilder {
+  -phases: List<BossPhase>
+  -enrage: boolean
+  -enrageThresholdPercent: int
+  +addPhase(p: BossPhase): BossEnemyBuilder
+  +setEnrage(e: boolean, t: int): BossEnemyBuilder
+  #createEnemy(): Enemy
+}
+
+class MobEnemy
+class BossEnemy
+class BossPhase
+
+EnemyBuilder <|-- MobEnemyBuilder
+EnemyBuilder <|-- BossEnemyBuilder
+
+Enemy <|.. MobEnemy
+Enemy <|.. BossEnemy
+
+MobEnemyBuilder ..> MobEnemy : creates
+BossEnemyBuilder ..> BossEnemy : creates
+
+BossEnemy --> BossPhase : phases
+
+note right of EnemyBuilder
+build() calls createEnemy()
+createEnemy() is Factory Method
+end note
+
+@enduml

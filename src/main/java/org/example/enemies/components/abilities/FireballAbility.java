@@ -1,4 +1,4 @@
-package org.example.enemies.components;
+package org.example.enemies.components.abilities;
 
 import org.example.enemies.core.Ability;
 public class FireballAbility implements Ability {
